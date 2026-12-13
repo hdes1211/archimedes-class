@@ -1,0 +1,31 @@
+import { Route, Routes } from 'react-router-dom'
+import SiteHeader from './components/SiteHeader'
+import SiteFooter from './components/SiteFooter'
+import HomePage from './pages/HomePage'
+import ArchivePage from './pages/ArchivePage'
+import { useLanguage } from './context/LanguageContext'
+import { copy } from './data/copy'
+
+export default function App() {
+  const { language } = useLanguage()
+  const t = copy[language]
+
+  return (
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">{language === 'id' ? 'Lewati ke konten' : 'Skip to content'}</a>
+      <SiteHeader />
+      <main id="main-content">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/students" element={<ArchivePage section={t.nav.students} subtitle={t.pages.students} />} />
+          <Route path="/memories" element={<ArchivePage section={t.nav.memories} subtitle={t.pages.memories} />} />
+          <Route path="/journey" element={<ArchivePage section={t.nav.journey} subtitle={t.pages.journey} />} />
+          <Route path="/messages" element={<ArchivePage section={t.nav.messages} subtitle={t.pages.messages} />} />
+          <Route path="/archive" element={<ArchivePage section={t.nav.archive} subtitle={t.pages.archive} />} />
+          <Route path="*" element={<ArchivePage section="404" subtitle={t.pages.missing} />} />
+        </Routes>
+      </main>
+      <SiteFooter />
+    </div>
+  )
+}
