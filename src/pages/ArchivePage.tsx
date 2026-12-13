@@ -11,7 +11,7 @@ export default function ArchivePage({ section, subtitle }: Props) {
 
   return (
     <section className="page-width placeholder-page">
-      <div className="section-kicker">ARCHIMEDES CLASS <span>—</span> ARCHIVE</div>
+      <div className="section-kicker">ARCHIMEDES CLASS <span>/</span> ARCHIVE</div>
       <span className="placeholder-icon"><Construction size={22} /></span>
       <h1>{section}<span>.</span></h1>
       <p>{subtitle}</p>

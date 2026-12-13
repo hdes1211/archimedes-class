@@ -116,3 +116,10 @@ For bilingual content, Indonesian should read naturally rather than as a literal
 - Dark/light toggle and ID/EN language switch work and persist locally.
 - Layout reflows on narrow screens and has a visible keyboard focus state.
 - The site builds as a static Vite output suitable for GitHub Pages.
+
+## 12. Milestone 01 design dials
+
+- **ENERGY 2:** calm typography and one warm archival accent keep attention on approved class material.
+- **RHYTHM 3:** alternate the split hero, ruled information row, open editorial text, and archive index list.
+- **MOTION 1:** use brief hover, focus, and theme transitions only; reduce them when the visitor requests reduced motion.
+- **Identity motif:** numbered folio labels and short captions carry the yearbook's archival character across sections.

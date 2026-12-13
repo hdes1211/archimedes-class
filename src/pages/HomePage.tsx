@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Camera, Clock3, Users, Images, Milestone } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Users, Images, Milestone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { site } from '../data/site'
 import { copy } from '../data/copy'
@@ -13,10 +13,6 @@ const destinations = [
 export default function HomePage() {
   const { language } = useLanguage()
   const t = copy[language]
-  const graduationText = site.graduationDate
-    ? new Intl.DateTimeFormat(language === 'id' ? 'id-ID' : 'en-GB', { dateStyle: 'long' }).format(new Date(`${site.graduationDate}T00:00:00`))
-    : t.stats.graduation
-
   return (
     <div className="page-width home-page">
       <section className="hero-section">
@@ -36,33 +32,27 @@ export default function HomePage() {
 
         <div className="hero-visual-wrap">
           <div className="hero-photo-frame">
-            <img src={site.heroImage} alt={language === 'id' ? 'Ilustrasi sementara untuk foto bersama kelas Archimedes' : 'Abstract placeholder artwork for the Archimedes Class group photograph'} />
-            <div className="photo-overlay-top"><span>FIG. 01</span><span>{language === 'id' ? 'KELAS KITA, BERSAMA' : 'THE CLASS, TOGETHER'}</span></div>
+            <img width="1200" height="1050" fetchPriority="high" src={site.heroImage} alt={language === 'id' ? 'Ilustrasi pengganti untuk foto kelas Archimedes' : 'Placeholder artwork for the Archimedes Class photograph'} />
+            <div className="photo-overlay-top"><span>ARCHIVE IMAGE</span><span>{language === 'id' ? 'ILUSTRASI PENGGANTI' : 'PLACEHOLDER ARTWORK'}</span></div>
             <div className="photo-overlay-bottom">
               <div>
                 <span className="photo-caption-label">{language === 'id' ? 'BAB YANG KITA BAGIKAN' : 'OUR SHARED CHAPTER'}</span>
                 <strong>Archimedes Class</strong>
               </div>
-              <span className="photo-index">24—27</span>
+              <span className="photo-index">24–27</span>
             </div>
           </div>
-          <div className="floating-note glass-panel">
-            <span className="floating-note-icon"><Camera size={15} /></span>
-            <span><strong>{site.studentCount} {language === 'id' ? 'cerita' : 'stories'}</strong><small>{language === 'id' ? 'dan terus bertambah' : 'and counting'}</small></span>
-          </div>
-          <div className="hero-visual-index">AC — 001</div>
+          <div className="hero-visual-index">AC / 001</div>
         </div>
       </section>
 
       <section className="stats-row" aria-label={language === 'id' ? 'Informasi kelas' : 'Class information'}>
-        <div className="stat-item"><span className="stat-number">{String(site.studentCount).padStart(2, '0')}</span><span className="stat-label">{t.stats.students}</span></div>
-        <div className="stat-item"><span className="stat-number">03</span><span className="stat-label">{t.stats.years}</span></div>
+        <div className="stat-item"><span className="stat-number">{site.studentCount}</span><span className="stat-label">{t.stats.students}</span></div>
         <div className="stat-item"><span className="stat-number">{site.cohort}</span><span className="stat-label">{t.stats.cohort}</span></div>
-        <div className="stat-note"><Clock3 size={15} /><span>{graduationText}</span></div>
       </section>
 
       <section className="intro-section section-space">
-        <div className="section-kicker">{t.intro.kicker} <span>—</span> 001</div>
+        <div className="section-kicker">{t.intro.kicker} <span>/</span> 001</div>
         <div className="intro-grid">
           <h2>{t.intro.headingA}<br />{t.intro.headingB}</h2>
           <div className="intro-body">
@@ -75,7 +65,7 @@ export default function HomePage() {
       <section className="destination-section section-space">
         <div className="section-heading-row">
           <div>
-            <div className="section-kicker">{t.archive.kicker} <span>—</span> 002</div>
+            <div className="section-kicker">{t.archive.kicker} <span>/</span> 002</div>
             <h2>{t.archive.heading}</h2>
           </div>
           <span className="section-aside">{t.archive.aside} <ArrowDownRight size={15} /></span>

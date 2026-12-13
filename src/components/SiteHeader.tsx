@@ -30,17 +30,17 @@ export default function SiteHeader() {
   ]
 
   return (
-    <header className="site-header-wrap">
+    <header className="site-header-wrap" id="top">
       <div className="site-header glass-panel">
-        <NavLink className="brand" to="/" aria-label="Archimedes Class home">
+        <NavLink className="brand" to="/" aria-label={language === 'id' ? 'Beranda Archimedes Class' : 'Archimedes Class home'}>
           <span className="brand-mark" aria-hidden="true">A<span>.</span></span>
           <span className="brand-copy">
             <strong>ARCHIMEDES</strong>
-            <small>CLASS · 2024—27</small>
+            <small>CLASS · 2024–27</small>
           </span>
         </NavLink>
 
-        <nav className="main-nav" aria-label="Main navigation">
+        <nav className="main-nav" aria-label={language === 'id' ? 'Navigasi utama' : 'Main navigation'}>
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -54,7 +54,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="header-tools">
-          <div className="language-toggle" role="group" aria-label="Select language">
+          <div className="language-toggle" role="group" aria-label={language === 'id' ? 'Pilih bahasa' : 'Select language'}>
             <button type="button" className={language === 'id' ? 'language-option active' : 'language-option'} onClick={() => setLanguage('id')} aria-pressed={language === 'id'}>ID</button>
             <button type="button" className={language === 'en' ? 'language-option active' : 'language-option'} onClick={() => setLanguage('en')} aria-pressed={language === 'en'}>EN</button>
           </div>
@@ -62,8 +62,12 @@ export default function SiteHeader() {
             className="theme-toggle icon-button"
             type="button"
             onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label={language === 'id'
+              ? `Ubah ke mode ${theme === 'dark' ? 'terang' : 'gelap'}`
+              : `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={language === 'id'
+              ? `Ubah ke mode ${theme === 'dark' ? 'terang' : 'gelap'}`
+              : `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
