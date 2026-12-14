@@ -73,7 +73,6 @@ export default function SiteHeader() {
           </button>
         </div>
       </div>
-      <div className="mobile-nav-hint" aria-hidden="true">{language === 'id' ? 'Geser untuk menjelajahi arsip →' : 'Swipe to explore the archive →'}</div>
       <span className="sr-only">{site.name}</span>
     </header>
   )
