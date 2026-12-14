@@ -16,9 +16,9 @@ export default function SiteFooter() {
       <div className="footer-meta">
         <span>{site.school}</span>
         <span>{site.cohort}</span>
-        <a href="#top">
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           {t.back} <ArrowUpRight size={14} />
-        </a>
+        </button>
       </div>
     </footer>
   )

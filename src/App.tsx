@@ -12,9 +12,19 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">{language === 'id' ? 'Lewati ke konten' : 'Skip to content'}</a>
+      <button
+        className="skip-link"
+        type="button"
+        onClick={() => {
+          const main = document.getElementById('main-content')
+          main?.focus({ preventScroll: true })
+          main?.scrollIntoView({ behavior: 'smooth' })
+        }}
+      >
+        {language === 'id' ? 'Lewati ke konten' : 'Skip to content'}
+      </button>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/students" element={<ArchivePage section={t.nav.students} subtitle={t.pages.students} />} />
