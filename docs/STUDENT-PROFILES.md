@@ -6,7 +6,7 @@ Profiles are public content served by GitHub Pages and stored in a public reposi
 
 Production records are maintained in `src/data/students.ts` as the exported `students` array. The `Student` type in that file is the source of truth. `id` and `fullName` are required; all other fields are optional. Keep IDs stable and URL-safe because they form `/students/:studentId` URLs. Update the existing record when correcting information; remove the record when publication approval is withdrawn. An empty optional value should be omitted or set to `undefined` (for example, `portrait: undefined`); omit an empty `socials` object and empty gallery or interests arrays.
 
-The accepted fields are `id`, `fullName`, `nickname`, `portrait`, `gallery`, `bio`, `interests`, `funFact`, `quote`, `spotifyUrl`, and `socials`. A gallery is an array of at most four `{ src, alt }` objects. Bio, fun fact, and quote have no application character limit and may contain line breaks. Spotify accepts HTTPS links to `open.spotify.com/playlist/...`, `/track/...`, or `/album/...`. Social links are shown only when they use recognized profile/invite URL formats: Instagram, TikTok, Discord, and WhatsApp. Invalid or empty URLs are omitted from the profile display. Never generate an account or playlist link from a student's name.
+The accepted fields are `id`, `fullName`, `nickname`, `portrait`, `gallery`, `bio`, `interests`, `funFact`, `quote`, `spotifyUrl`, and `socials`. A gallery contains up to four local image paths as strings. An entry may instead be an object `{ src, alt }` when it needs a specific alternative description. String entries receive bilingual default alt text using the student's name and gallery order. Bio, fun fact, and quote have no application character limit and may contain line breaks. Spotify accepts HTTPS links to `open.spotify.com/playlist/...`, `/track/...`, or `/album/...`. Social links are shown only when they use recognized profile/invite URL formats: Instagram, TikTok, Discord, and WhatsApp. Invalid or empty URLs are omitted from the profile display. Never generate an account or playlist link from a student's name.
 
 ### Minimal record
 
@@ -30,9 +30,9 @@ This is also a schema example only. The URLs and text below are placeholders, no
   nickname: 'Approved nickname',
   portrait: 'images/students/approved-url-safe-id.webp',
   gallery: [
-    { src: 'images/students/approved-url-safe-id-gallery-01.webp', alt: 'Approved description of this photo' },
-    { src: 'images/students/approved-url-safe-id-gallery-02.webp', alt: 'Approved description of this photo' },
-    { src: 'images/students/approved-url-safe-id-gallery-03.webp', alt: 'Approved description of this photo' },
+    'images/students/approved-url-safe-id-gallery-01.webp',
+    'images/students/approved-url-safe-id-gallery-02.webp',
+    'images/students/approved-url-safe-id-gallery-03.webp',
     { src: 'images/students/approved-url-safe-id-gallery-04.webp', alt: 'Approved description of this photo' },
   ],
   bio: 'Approved biography.\nA second paragraph is supported.',
@@ -57,7 +57,7 @@ The `REPLACE_...` and `APPROVED_...` placeholders above are not valid publicatio
 Store approved, optimized WebP or AVIF files in `public/images/students/`. Use the stable student ID and these names:
 
 - Formal portrait: `<student-id>.webp` (or `.avif`), set as `portrait`. This is the directory thumbnail and the main profile photo.
-- Gallery photos: `<student-id>-gallery-01.webp` through `-gallery-04.webp` (or `.avif`), each referenced in `gallery` with meaningful alt text.
+- Gallery photos: `<student-id>-gallery-01.webp` through `-gallery-04.webp` (or `.avif`), each referenced in `gallery` as a path string. Use `{ src, alt }` when a specific alternative description is needed.
 
 For example, ID `approved-url-safe-id` maps to `images/students/approved-url-safe-id.webp` and `images/students/approved-url-safe-id-gallery-01.webp`. Paths are relative to `public/`; the app adds the Vite base path for GitHub Pages. Keep filenames lowercase and URL-safe. Never include an image in data unless the file exists. If no portrait is supplied, the site shows its neutral fallback; if gallery photos are absent or fail to load, the gallery is omitted. Remove EXIF/GPS metadata, check image backgrounds for private information, and confirm publication permission. See `public/images/students/README.md`.
 
