@@ -1,0 +1,20 @@
+<svg width="1200" height="1050" viewBox="0 0 1200 1050" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="base" x1="70" y1="60" x2="1110" y2="1030" gradientUnits="userSpaceOnUse"><stop stop-color="#31464A"/><stop offset=".52" stop-color="#1D2D34"/><stop offset="1" stop-color="#10191F"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 660 -740 0 840 290)" gradientUnits="userSpaceOnUse"><stop stop-color="#D1C2A0" stop-opacity=".52"/><stop offset="1" stop-color="#D1C2A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="240" y1="145" x2="900" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#F0E5CE" stop-opacity=".28"/><stop offset="1" stop-color="#A8C4C8" stop-opacity=".035"/></linearGradient>
+    <filter id="blur" x="-200" y="-200" width="1600" height="1500" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="58"/></filter>
+  </defs>
+  <rect width="1200" height="1050" fill="url(#base)"/>
+  <rect width="1200" height="1050" fill="url(#glow)"/>
+  <g filter="url(#blur)" opacity=".8"><ellipse cx="820" cy="340" rx="290" ry="245" fill="#BFAF8F"/><ellipse cx="365" cy="800" rx="260" ry="210" fill="#5D8086"/></g>
+  <path d="M-80 820C160 620 255 590 470 660C700 734 810 380 1285 485V1120H-80V820Z" fill="#101B20" fill-opacity=".72"/>
+  <path d="M-60 890C220 690 370 690 560 765C790 855 1010 590 1270 670" stroke="#E1D4B8" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="190" y="130" width="820" height="760" rx="34" fill="url(#glass)" stroke="#F4F1E8" stroke-opacity=".34"/>
+  <rect x="220" y="160" width="760" height="700" rx="20" stroke="#F4F1E8" stroke-opacity=".15"/>
+  <path d="M600 300L775 700H425L600 300Z" stroke="#E5D7B8" stroke-opacity=".64" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M500 595H700" stroke="#E5D7B8" stroke-opacity=".64" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="600" cy="500" r="255" stroke="#E5D7B8" stroke-opacity=".17" stroke-width="2"/>
+  <circle cx="600" cy="500" r="315" stroke="#E5D7B8" stroke-opacity=".09" stroke-width="2" stroke-dasharray="3 12"/>
+  <text x="600" y="790" fill="#F1E9D8" fill-opacity=".86" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="8">CLASS PHOTO PLACEHOLDER</text>
+</svg>
