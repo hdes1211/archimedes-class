@@ -16,7 +16,10 @@ export default function SiteFooter() {
       <div className="footer-meta">
         <span>{site.school}</span>
         <span>{site.cohort}</span>
-        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <button type="button" onClick={() => {
+          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+          window.scrollTo({ top: 0, behavior })
+        }}>
           {t.back} <ArrowUpRight size={14} />
         </button>
       </div>

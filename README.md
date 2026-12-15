@@ -4,7 +4,7 @@ A bilingual (ID/EN) digital yearbook and long-lived class archive for SMP Budi U
 
 ## Current milestone
 
-**Milestone 01 — Foundation**
+**Milestone 02 — Class Directory**
 
 Included:
 - React + TypeScript + Vite foundation
@@ -13,6 +13,9 @@ Included:
 - working navigation for the six main sections
 - dark/light theme toggle and ID/EN language switch with local persistence
 - reduced-motion support and visible focus states
+- searchable, interest-filterable student directory and individual profile routes
+- bilingual empty and not-found states; the public student dataset remains empty until approved profiles are ready
+- profile publishing and portrait maintenance guidance in `docs/STUDENT-PROFILES.md`
 - GitHub Actions deployment workflow for GitHub Pages
 - `DESIGN.md`, `AGENTS.md`, and privacy guidance
 
