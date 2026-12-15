@@ -197,7 +197,7 @@ export const students: Student[] = [
 
     funFact: "Tuliskan fakta menarik tentang siswa di sini.",
 
-    quote: "Tuliskan kutipan atau kalimat favorit siswa di sini.",
+    quote: "Motivation without action it's just masturbation.",
 
     spotifyUrl: "https://open.spotify.com/playlist/CONTOH",
 
