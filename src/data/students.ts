@@ -1,4 +1,4 @@
-export type StudentGalleryPhoto = {
+export type StudentGalleryPhoto = string | {
   src: string
   alt: string
 }

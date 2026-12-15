@@ -71,7 +71,12 @@ export default function StudentProfilePage() {
           <ProfileExternalLinks spotifyUrl={student.spotifyUrl} socials={student.socials} labels={languageCopy.profileLinks} />
         </div>
       </article>
-      <StudentGallery key={student.id} photos={student.gallery} heading={profileCopy.gallery} />
+      <StudentGallery
+        key={student.id}
+        photos={student.gallery}
+        heading={profileCopy.gallery}
+        photoAlt={(index) => profileCopy.galleryPhotoAlt(student.fullName, index)}
+      />
     </div>
   )
 }

@@ -5,13 +5,15 @@ import { getLocalImageUrl } from '../utils/profileLinks'
 type StudentGalleryProps = {
   photos?: StudentGalleryPhotos
   heading: string
+  photoAlt: (index: number) => string
 }
 
-export default function StudentGallery({ photos, heading }: StudentGalleryProps) {
+export default function StudentGallery({ photos, heading, photoAlt }: StudentGalleryProps) {
   const [failedPhotos, setFailedPhotos] = useState<number[]>([])
   const availablePhotos = (photos ?? []).slice(0, 4).flatMap((photo, index) => {
-    const src = getLocalImageUrl(photo.src)
-    return src && !failedPhotos.includes(index) ? [{ ...photo, src, index }] : []
+    const src = getLocalImageUrl(typeof photo === 'string' ? photo : photo.src)
+    const alt = typeof photo === 'string' ? photoAlt(index + 1) : photo.alt
+    return src && !failedPhotos.includes(index) ? [{ src, alt, index }] : []
   })
 
   if (!availablePhotos.length) return null
