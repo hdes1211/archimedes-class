@@ -202,7 +202,7 @@ export const students: Student[] = [
     spotifyUrl: "https://open.spotify.com/playlist/CONTOH",
 
     socials: {
-      instagram: "https://www.instagram.com/username/",
+      instagram: "https://www.instagram.com/alfalfaputra_/",
       tiktok: "https://www.tiktok.com/@username",
       discord: "username",
       whatsapp: "https://wa.me/6281234567890",
